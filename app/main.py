@@ -372,7 +372,7 @@ def predict(data: dict = Body(...)):
                 "Hemoglobin",
             ]
         ]
-        model.load_state_dict(torch.load(model_path, map_location=torch.device("cpu")))
+        model.load_state_dict(torch.load(model_path, map_location="cpu"))
         model.eval()
         new_imputed = imputer.transform(new_patient.select_dtypes(include='number'))
         new_scaled = scaler.fit_transform(new_imputed)

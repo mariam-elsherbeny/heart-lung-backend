@@ -4,6 +4,7 @@ import { GLTFLoader } from "https://cdn.skypack.dev/three@0.129.0/examples/jsm/l
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#f5f6f8");
+let lastHeartModel = null, lastLungModel = null;
 
 let lungMixer = null,
     lungAction = null,
@@ -321,19 +322,7 @@ let patientStatic = null;
         if (patientStatic) {
             let simulated;
     
-            if (patientId == 2) {
-                // ✅ NORMAL PATIENT
-                simulated = {
-                    BP: Math.floor(Math.random() * 10 + 110),      // 110–119 mmHg
-                    BP_dia: Math.floor(Math.random() * 10 + 70),       // 70–79 mmHg
-                    PR: Math.floor(Math.random() * 41 + 60),           // 60–100 bpm
-                    RR: Math.floor(Math.random() * 7 + 12),            // 12–18 breaths/min
-                    Temp: (Math.random() * 0.5 + 36.5).toFixed(1),     // 36.5–37.0 °C
-                    SpO2: Math.floor(Math.random() * 5 + 95),          // 95–100%
-                    VT: Math.floor(Math.random() * 51 + 475)           // 475–525 mL centered around 500
-                };
-    
-            } else if (patientId == 1) {
+            if (patientStatic.heart_failure === 1) {
                 // 🚨 HEART FAILURE PATIENT
                 const crisis = Math.random() < 0.5;
     
@@ -348,7 +337,20 @@ let patientStatic = null;
                     RR: Math.floor(Math.random() * 6 + 24),            // 24–29 breaths/min
                     Temp: (Math.random() * 1 + 36).toFixed(1),         // 36.0–37.0 °C
                     SpO2: Math.floor(Math.random() * 6 + 85),          // 85–90%
-                    VT: Math.floor(Math.random() * 51 + 350)           // 350–400 mL (reduced due to HF)
+                    TV: Math.floor(Math.random() * 51 + 350)           // 350–400 mL (reduced due to HF)
+                };
+
+    
+            } else{
+                // ✅ NORMAL PATIENT
+                simulated = {
+                    BP: Math.floor(Math.random() * 10 + 110),      // 110–119 mmHg
+                    BP_dia: Math.floor(Math.random() * 10 + 70),       // 70–79 mmHg
+                    PR: Math.floor(Math.random() * 41 + 60),           // 60–100 bpm
+                    RR: Math.floor(Math.random() * 7 + 12),            // 12–18 breaths/min
+                    Temp: (Math.random() * 0.5 + 36.5).toFixed(1),     // 36.5–37.0 °C
+                    SpO2: Math.floor(Math.random() * 5 + 95),          // 95–100%
+                    TV: Math.floor(Math.random() * 51 + 475)           // 475–525 mL centered around 500
                 };
             }
     
@@ -377,7 +379,7 @@ let patientStatic = null;
         SSS: patientStatic.sss,
         AKI: patientStatic.aki,
         AF: patientStatic.af,
-        VT: patientStatic.vt,
+        TV: patientStatic.tv,
         CARDIOGENIC_SHOCK: patientStatic.cardiogenic_shock,
         PULMONARY_EMBOLISM: patientStatic.pulmonary_embolism,
         CHEST_INFECTION : patientStatic.chest_infection,
@@ -411,7 +413,7 @@ let patientStatic = null;
         RR : simulated.RR,
         Temp: simulated.Temp,
         SpO2:simulated.SpO2,
-        VT:simulated.VT
+        TV:simulated.TV
     };
 
     console.log("Combined row for ML Model.");
@@ -435,12 +437,19 @@ let patientStatic = null;
     console.log("Predicted class for the new patient =", result.predicted);
     let predictedHeartModel = condition_to_model[result.predicted][1];
     console.log("Heart Model updated to :", predictedHeartModel);
-    loadModel(predictedHeartModel, mri);
+    
     let predictedHeartCondition = condition_to_model[result.predicted][0];
 
     const lungModelToLoad = determineLungModel(predictedHeartCondition, patientStatic, simulated);
-    console.log("Selected Lung Model:", lungModelToLoad === "normal-lung.glb" ? "Normal" : lungModelToLoad === "pneumonia.glb" ? "Pneumonia" : lungModelToLoad);
-    loadLungsModel(lungModelToLoad);
+
+    if (predictedHeartModel !== lastHeartModel) {
+        lastHeartModel = predictedHeartModel;
+        loadModel(predictedHeartModel, mri);
+    }
+    if (lungModelToLoad !== lastLungModel) {
+        lastLungModel = lungModelToLoad;
+        loadLungsModel(lungModelToLoad);
+    }
 
     // Update floating panel
     updateFloatingPanel(simulated, predictedHeartCondition, lungModelToLoad);
@@ -485,12 +494,12 @@ function determineLungModel(predictedHeartCondition, patientStatic, simulated) {
     const heartFailure = patientStatic.heart_failure === 1 || patientStatic.heart_failure === "Y";
     const cad = patientStatic.acs === 1 || patientStatic.acs === "Y" || patientStatic.stemi === 1 || patientStatic.stemi === "Y";
     const bnp = patientStatic.bnp;
-    const ef = simulated.EF;
+    const ef = patientStatic.EF;
     const raisedEnzymes = patientStatic.raised_cardiac_enzymes === 1 || patientStatic.raised_cardiac_enzymes === "Y";
     const chestInfection = patientStatic.chest_infection === 1 || patientStatic.chest_infection === "Y";
     const pulmonaryEmbolism = patientStatic.pulmonary_embolism === 1 || patientStatic.pulmonary_embolism === "Y";
     const functionClass = patientStatic.function_class || simulated.functionClass;
-    const edema = simulated.edema || patientStatic.edema;
+    const edema = patientStatic.edema;
     const creatinine = patientStatic.creatinine;
     const urea = patientStatic.urea;
     const aki = patientStatic.aki === 1 || patientStatic.aki === "Y";
@@ -540,7 +549,7 @@ function updateFloatingPanel(simulated, predictedHeartCondition, lungModelToLoad
         { label: 'Respiratory Rate (RR)', value: simulated.RR, unit: 'breaths/min' },
         { label: 'Temperature (Temp)', value: simulated.Temp, unit: '°C' },
         { label: 'Oxygen Saturation (SpO₂)', value: simulated.SpO2, unit: '%' },
-        { label: 'Tidal Volume (VT)', value: simulated.VT, unit: 'mL' }
+        { label: 'Tidal Volume (TV)', value: simulated.TV, unit: 'mL' }
     ];    
     paramsList.innerHTML = paramRows.map(row =>
         `<div class="flex justify-between py-0.5"><span>${row.label}</span><span class="font-semibold">${row.value}${row.unit ? ' ' + row.unit : ''}</span></div>`
