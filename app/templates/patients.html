@@ -108,8 +108,8 @@
 
           container.innerHTML = data.patients.map(patient => `
             <div class="bg-white/70 border border-pastel3 rounded-xl p-6 shadow hover:shadow-lg transition-all duration-300 cursor-pointer"
-                 onclick="window.location.href='/dashboard?patient_id=${patient.patient_id}&doctorid=${doctorId}'">
-              <h3 class="text-xl font-semibold text-pastel4 mb-2">${patient.name}</h3>
+                 onclick="window.location.href='/dashboard?patient_id=${patient.patient_id}&doctor_id=${doctorId}'">
+                 <h3 class="text-xl font-semibold text-pastel4 mb-2">${patient.name}</h3>
               <div class="space-y-2 text-gray-600">
                 <p><span class="font-medium">Age:</span> ${patient.age}</p>
                 <p><span class="font-medium">Gender:</span> ${patient.sex}</p>

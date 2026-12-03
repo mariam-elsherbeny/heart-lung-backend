@@ -114,7 +114,7 @@
   <script>
     async function fetchPatientDetails() {
       const params = new URLSearchParams(window.location.search);
-      const doctorId = params.get("doctorid") || params.get("doctor_id");
+      const doctorId = params.get("doctor_id");
       const patientId = params.get("patient_id");
 
       if (!patientId) {

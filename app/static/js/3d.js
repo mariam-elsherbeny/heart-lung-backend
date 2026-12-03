@@ -297,11 +297,11 @@ let patientStatic = null;
     const mri = params.get("mri")
 
     document.getElementById("todashboard").addEventListener("click", () => {
-        if (doctorId) {
+    if (doctorId) {
         window.location.href = `/dashboard?doctor_id=${doctorId}${patientId ? `&patient_id=${patientId}` : ""}`;
-        } else {
-        window.location.href = `/simulation?doctor_id=${doctorId}${patientId ? `&patient_id=${patientId}` : ""}`;
-        }
+    } else {
+        window.location.href = "/login";
+    }
     });
 
     async function fetchPatientData(patientId) {

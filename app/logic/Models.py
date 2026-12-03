@@ -2,17 +2,14 @@ from fastapi import HTTPException
 import joblib
 import torch
 import torch.nn as nn
-import numpy as np
-import pandas as pd
 import os
-from sklearn.preprocessing import RobustScaler
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR =os.path.dirname(BASE_DIR)
 # Load model components once
 model_dir = os.path.join(BASE_DIR, "ml_models")
 imputer = joblib.load(os.path.join(model_dir, "imputer.pkl"))
-scaler = RobustScaler()
+scaler = joblib.load(os.path.join(model_dir, "scaler.pkl"))
 encoder = joblib.load(os.path.join(model_dir, "encoder.pkl"))
 selector = joblib.load(os.path.join(model_dir, "selector.pkl"))
 

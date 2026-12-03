@@ -1,20 +1,17 @@
-from fastapi import FastAPI, Request
-from pydantic import BaseModel
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
-from fastapi.responses import JSONResponse, HTMLResponse
-from fastapi import FastAPI, File, Form, HTTPException, Body
-from logic.Models import imputer, scaler, encoder, selector, model, model_path
 import os
 import sqlite3
-import random
-import joblib
-import torch
-import torch.nn as nn
+
 import numpy as np
 import pandas as pd
+import torch
+from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
+from logic.Models import imputer, scaler, encoder, selector, model, model_path
 
 # Create the FastAPI app
 app = FastAPI()
@@ -29,7 +26,7 @@ templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
 app.mount("/models", StaticFiles(directory=os.path.join(BASE_DIR, "models")), name="models")
 
-# CORS middleware (allow all origins for now)
+# CORS middleware 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -54,63 +51,52 @@ class DoctorLogin(BaseModel):
     username: str
     password: str
 
-class PatientData(BaseModel):
-    heart_rate: float
-    blood_pressure: float
-    cholesterol: float
-
-# Condition mapping
-condition_to_model = {
-    0: ("Normal", "/models/NormalMotion.glb"),
-    1: ("Abnormal", "/models/Abnormal.glb"),
-    2: ("Heart Failure", "/models/HeartFailure.glb"),
-}
-
+model.load_state_dict(torch.load(model_path, map_location="cpu"))
+model.eval()
 # Routes
 
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/index")
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/login")
 def login(request: Request):
-    return templates.TemplateResponse("login_page.html", {"request": request})
+    return templates.TemplateResponse(request,  "login_page.html")
 
 @app.get("/patients")
 async def patients_page(request: Request):
-    return templates.TemplateResponse("patients.html", {"request": request})
+    return templates.TemplateResponse(request, "patients.html")
 
 @app.get("/dashboard")
 async def dashboard(request: Request):
-    return templates.TemplateResponse("dashboard.html", {"request": request})
+    return templates.TemplateResponse(request, "dashboard.html")
 
 @app.get("/simulation")
 async def simulation(request: Request):
-    return templates.TemplateResponse("simulation.html", {"request": request})
+    return templates.TemplateResponse(request, "simulation.html")
 
 @app.get("/medical-images")
 async def medical_images(request: Request):
-    return templates.TemplateResponse("medical_images.html", {"request": request})
-
+    return templates.TemplateResponse(request, "index.html")
 @app.get("/patient-info")
 async def patient_info(request: Request):
-    return templates.TemplateResponse("patient_info.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/blood-tests")
 async def blood_tests(request: Request):
-    return templates.TemplateResponse("blood_tests.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/vitals")
 async def vitals(request: Request):
-    return templates.TemplateResponse("vitals.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.get("/contactus")
 async def contactus(request: Request):
-    return templates.TemplateResponse("contactus.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.get("/api/patients")
@@ -372,10 +358,8 @@ def predict(data: dict = Body(...)):
                 "Hemoglobin",
             ]
         ]
-        model.load_state_dict(torch.load(model_path, map_location="cpu"))
-        model.eval()
         new_imputed = imputer.transform(new_patient.select_dtypes(include='number'))
-        new_scaled = scaler.fit_transform(new_imputed)
+        new_scaled = scaler.transform(new_imputed)
         new_cat = encoder.transform(new_patient.select_dtypes(include='object')).toarray()
         new_selected = selector.transform(new_scaled)
         new_processed = np.hstack([new_selected, new_cat])
