@@ -55,7 +55,12 @@
    "DLP": "Y",
    "Dyspnea": "N",
    "VHD": "N"
-  }
+  },
+  "bloodType": "A",
+  "contact": "123-123-1234",
+  "whiteCells": 6500,
+  "cholesterol": 180,
+  "mri": "processed_7845.png"
  },
  {
   "id": 2,
@@ -113,6 +118,11 @@
    "DLP": "Y",
    "Dyspnea": "N",
    "VHD": "N"
-  }
+  },
+  "bloodType": "B",
+  "contact": "555-555-5555",
+  "whiteCells": 8500,
+  "cholesterol": 220,
+  "mri": "processed_0.png"
  }
 ]

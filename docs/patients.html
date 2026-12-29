@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patients | Heart and Lung Digital Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-pastel1 text-gray-800 font-sans min-h-screen relative overflow-x-hidden flex flex-col items-center justify-center p-6">
+
+  <!-- Animated Blobs -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <div class="absolute w-80 h-80 bg-pastel3 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob top-10 left-10"></div>
+    <div class="absolute w-96 h-96 bg-pastel4 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000 top-40 right-10"></div>
+    <div class="absolute w-72 h-72 bg-pastel5 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000 bottom-10 left-1/2 -translate-x-1/2"></div>
+  </div>
+
+  <!-- Patient Panel -->
+  <main class="glass z-10 relative rounded-3xl shadow-xl max-w-4xl w-full p-10">
+    <h2 class="text-3xl font-bold text-heading mb-6 flex items-center ecg-pulse">Your Patients</h2>
+    
+    <div id="patients-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Patients will be loaded here -->
+    </div>
+
+    <div class="mt-8">
+      <a href="login.html" class="inline-block px-6 py-2 bg-pastel3 text-white rounded-xl hover:brightness-105 hover:shadow-lg transition-all duration-300">Logout</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="z-10 relative mt-6 text-sm text-gray-500 text-center">
+    &copy; 2025 BeatBreath Team · Demo with fictional patients, not a medical device
+  </footer>
+
+  <script type="module" src="js/patients.js"></script>
+</body>
+</html>

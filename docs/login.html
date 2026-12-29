@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Heart and Lung Digital Twin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-pastel1 text-gray-800 font-sans min-h-screen relative overflow-x-hidden flex flex-col items-center justify-center p-6">
+
+  <!-- Animated Blobs Background -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <div class="absolute w-80 h-80 bg-pastel3 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob top-10 left-10"></div>
+    <div class="absolute w-96 h-96 bg-pastel4 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000 top-40 right-10"></div>
+    <div class="absolute w-72 h-72 bg-pastel5 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000 bottom-10 left-1/2 -translate-x-1/2"></div>
+  </div>
+
+  <!-- Login Card -->
+  <main class="glass z-10 relative rounded-3xl shadow-xl max-w-4xl w-full overflow-hidden flex flex-col md:flex-row transition-all duration-500">
+
+    <!-- Image Section -->
+    <div class="md:w-1/2 bg-gradient-to-tr from-pastel3 to-pastel4 p-6 flex items-center justify-center">
+      <img src="images/login.webp" alt="Login" class="w-3/4 max-w-xs drop-shadow-xl" />
+    </div>
+
+    <!-- Form Section -->
+    <div class="md:w-1/2 p-10 flex flex-col justify-center gap-6">
+      <h2 class="text-3xl font-bold text-heading flex items-center ecg-pulse">Doctor Login</h2>
+
+      <input
+        type="text"
+        id="doctor-id"
+        value="demo-doctor"
+        aria-label="Doctor ID"
+        readonly
+        class="w-full px-5 py-3 rounded-xl bg-white/70 text-gray-700 placeholder-gray-400 border border-pastel3 focus:outline-none focus:ring-2 focus:ring-pastel3"
+      />
+
+      <input
+        type="password"
+        id="password"
+        value="demo-password"
+        aria-label="Password"
+        readonly
+        class="w-full px-5 py-3 rounded-xl bg-white/70 text-gray-700 placeholder-gray-400 border border-pastel3 focus:outline-none focus:ring-2 focus:ring-pastel3"
+      />
+
+      <a href="patients.html" class="block text-center w-full py-3 rounded-xl bg-pastel3 text-white font-semibold hover:shadow-xl hover:brightness-105 transition-all duration-300">Log in</a>
+
+      <p class="text-sm text-gray-500">This demo is already filled in. Press Log in to continue.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="z-10 relative mt-6 text-sm text-gray-500 text-center">
+    &copy; 2025 BeatBreath Team · Demo with fictional patients, not a medical device
+  </footer>
+
+</body>
+</html>

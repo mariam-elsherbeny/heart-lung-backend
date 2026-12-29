@@ -3,9 +3,10 @@ import { OrbitControls } from "../vendor/OrbitControls.js";
 import { GLTFLoader } from "../vendor/GLTFLoader.js";
 import { MeshoptDecoder } from "../vendor/meshopt_decoder.module.js";
 
-export function createViewer(container, placements) {
+// preview: a slowly turning model inside a page that must still scroll.
+export function createViewer(container, placements, { preview = false } = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#f5f6f8");
+  scene.background = new THREE.Color(preview ? "#ffffff" : "#f5f6f8");
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -23,6 +24,11 @@ export function createViewer(container, placements) {
   controls.enablePan = false;
   controls.minDistance = 3;
   controls.maxDistance = 60;
+  if (preview) {
+    controls.enableZoom = false;
+    controls.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    renderer.domElement.style.touchAction = "pan-y";
+  }
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const cache = new Map();

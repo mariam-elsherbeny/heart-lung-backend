@@ -1,41 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Heart &amp; Lung Digital Twin: live demo</title>
-  <meta name="description" content="Browser demo of a heart and lung digital twin. A neural network picks the heart state and rules pick the lung state.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Twin – Heart & Lung</title>
+
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="landing.css">
+
+
 </head>
-<body>
-  <header>
-    <h1>Heart &amp; Lung Digital Twin</h1>
-    <a href="https://github.com/mariam-elsherbeny/heart-lung-backend">Source code</a>
-  </header>
-  <main>
-    <section id="viewer" aria-label="3D heart and lungs. Drag to rotate, scroll to zoom.">
-      <p id="status" role="status">Loading…</p>
-      <div id="view-buttons" role="group" aria-label="Organs shown">
-        <button type="button" data-view="both" aria-pressed="true">Both</button>
-        <button type="button" data-view="heart" aria-pressed="false">Heart</button>
-        <button type="button" data-view="lungs" aria-pressed="false">Lungs</button>
+<body class="font-sans text-slate-900 bg-white leading-relaxed">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="ecg-container">
+      <svg viewBox="0 0 500 100" class="ecg-line">
+        <polyline points="0,50 30,50 35,30 45,70 55,50 100,50 110,20 120,80 130,50 500,50"/>
+      </svg>
+    </div>
+    <div id="loading-percentage">0%</div>
+  </div>
+  <!-- WELCOME SECTION -->
+  <div id="welcome" class="welcome-screen">
+    <section class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-b from-white via-sky-50 to-white px-6">
+      <h1 class="text-6xl md:text-8xl font-extrabold text-sky-700 drop-shadow-lg">
+        GEMINI
+      </h1>
+      <p class="mt-6 text-xl md:text-2xl font-medium text-slate-700">
+        A Digital Twin Approach of Heart and Lung Dynamics
+      </p>
+      <p class="mt-4 text-lg md:text-xl font-semibold text-sky-800 tracking-wide">
+        Egypt Japan University for Science and Technology
+      </p>
+    </section>
+  </div>
+
+
+  <!-- MAIN PAGE -->
+  <div id="home">
+
+    <!-- NAVBAR -->
+    
+    <nav class="w-full fixed top-0 left-0 z-40 bg-gray-100/80 backdrop-blur-md shadow-md">
+      <div class="max-w-7xl mx-auto h-16 px-4 flex items-center justify-between">
+        <!-- Title -->
+        <a href="#home"
+          class="text-lg md:text-2xl font-extrabold tracking-wider text-sky-700 
+                  title-shadow hover-glow transition">
+          Heart &amp; Lung Digital Twin
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#features" class="nav-link">About</a>
+          <a href="https://github.com/mariam-elsherbeny/heart-lung-backend" class="nav-link">Source code</a>
+          <a href="login.html" class="nav-link">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative w-full h-[90vh] pt-16 flex items-center justify-center overflow-hidden">
+      <img src="images/landing-hero.webp"
+           alt="Hero"
+           class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/10 to-transparent"></div>
+
+      <div class="relative z-10 max-w-4xl text-center px-6">
+        <h2 class="hero-title text-5xl md:text-7xl font-extrabold leading-tight tracking-tight
+                   bg-clip-text text-transparent
+                   bg-gradient-to-r from-rose-500 via-sky-500 to-indigo-600 drop-shadow-lg">
+          See Every <span class="whitespace-nowrap">Beat &amp; Breath</span>
+        </h2>
+
+        <p class="mt-5 text-lg md:text-2xl max-w-2xl mx-auto text-slate-700 drop-shadow-sm">
+          Patient-specific, real-time digital twins of heart &amp; lung dynamics—built for clinicians and researchers.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#demo"  class="btn-primary">Request Demo</a>
+          <a href="login.html" class="btn-outline">Login</a>
+        </div>
       </div>
     </section>
-    <aside>
-      <div id="patients" role="group" aria-label="Demo patient"></div>
-      <dl id="states">
-        <div><dt>Heart (model)</dt><dd id="heart-state">…</dd></div>
-        <div><dt>Lungs (rules)</dt><dd id="lung-state">…</dd></div>
-      </dl>
-      <label id="edema"><input type="checkbox"> Add edema (fluid build-up)</label>
-      <h2>Simulated vitals</h2>
-      <dl id="vitals"></dl>
-      <h2>Patient record</h2>
-      <dl id="record"></dl>
-      <p class="note">Research prototype, not a medical device. Both patients are fictional and the vitals are random. The network runs in your browser and updates every 5 seconds.</p>
-    </aside>
-  </main>
-  <script type="module" src="js/app.js"></script>
+
+    <!-- FEATURES -->
+    <section class="py-16 md:py-24" id="features">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+
+        <article class="card">
+          <div class="icon"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></i></div>
+          <h3>Real-time Physiology</h3>
+          <p>Stream live vitals and instantly visualise responses.</p>
+          <a href="#demo">Learn more →</a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></i></div>
+          <h3>Predictive Simulations</h3>
+          <p>Forecast outcomes of interventions before they happen.</p>
+          <a href="#demo">Learn more →</a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></i></div>
+          <h3>Personalised Risk Alerts</h3>
+          <p>AI flags critical trends days in advance.</p>
+          <a href="#demo">Learn more →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="demo" class="py-20 bg-slate-100 text-center px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-sky-700 mb-8">Try the Twin—Right in Your Browser</h2>
+    
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Heart Model -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-sky-700">Heart</h3>
+          <div id="heart-viewer" class="relative h-[300px]"></div>
+        </div>
+    
+        <!-- Lung Model -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-rose-700">Lung</h3>
+          <div id="lungs-viewer" class="relative h-[300px]"></div>
+        </div>
+      </div>
+      <a href="login.html" class="btn-primary inline-block mt-10">Open the full demo</a>
+      <p class="mt-8 text-sm text-slate-600">Research prototype with fictional patients. Not a medical device.</p>
+    </section>
+
+  </div><!-- /home -->
+
+  <script type="module" src="js/landing.js"></script>
 </body>
 </html>

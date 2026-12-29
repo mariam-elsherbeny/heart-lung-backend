@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard | Heart and Lung Digital Twin</title>
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-pastel1 text-gray-800 font-sans min-h-screen relative overflow-y-auto p-6">
+
+  <!-- Animated Blobs Background -->
+  <div class="fixed inset-0 z-0 overflow-hidden">
+    <div
+      class="fixed w-80 h-80 bg-pastel3 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob top-10 left-10">
+    </div>
+    <div
+      class="fixed w-96 h-96 bg-pastel4 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000 top-40 right-10">
+    </div>
+    <div
+      class="fixed w-72 h-72 bg-pastel5 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000 bottom-10 left-1/2 -translate-x-1/2">
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto">
+  <a id="backToPatients" href="patients.html"
+    class="z-20 inline-block mb-4 mr-2 2xl:mr-0 2xl:fixed 2xl:top-6 2xl:right-6 w-44 text-center bg-pastel4 text-white px-4 py-2 rounded-full shadow-md hover:bg-pastel3 transition">
+    ← Back to Patients
+  </a>
+  <a id="toSimulation" href="simulation.html"
+    class="z-20 inline-block mb-4 2xl:fixed 2xl:top-20 2xl:right-6 w-44 text-center bg-pastel4 text-white px-4 py-2 rounded-full shadow-md hover:bg-pastel3 transition">
+    Digital Twin →
+  </a>
+
+  </div>
+
+  <main class="z-10 relative space-y-8 max-w-5xl mx-auto">
+    <!-- Demographics -->
+    <section class="glass p-6 rounded-3xl shadow-xl">
+      <h2 class="text-2xl font-bold text-heading mb-4">Demographics</h2>
+      <div id="demographics" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Blood Tests -->
+    <section class="glass p-6 rounded-3xl shadow-xl">
+      <h2 class="text-2xl font-bold text-heading mb-4">Recent Blood Tests</h2>
+      <div id="blood-tests" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Medical History -->
+    <section class="glass p-6 rounded-3xl shadow-xl space-y-6">
+      <h2 class="text-2xl font-bold text-heading mb-2">Medical History</h2>
+      <div id="medical-history" class="space-y-4"></div>
+    </section>
+
+    <!-- Medical Images -->
+    <section class="glass p-6 rounded-3xl shadow-xl">
+      <h2 class="text-2xl font-bold text-heading mb-4">Medical Images</h2>
+      <div class="mb-6">
+        <p><strong>MRI - Heart</strong></p>
+        <img id="patient-image" alt="Heart MRI slice" class="rounded-xl shadow w-72 mt-2" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="z-10 relative mt-8 text-sm text-gray-500 text-center">
+    &copy; 2025 BeatBreath Team · Demo with fictional patients, not a medical device
+  </footer>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
