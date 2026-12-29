@@ -35,7 +35,7 @@ app/
 ├── main.py              # FastAPI app and routes
 ├── database.py          # Creates and seeds the SQLite DB
 ├── logic/Models.py      # Loads ML artifacts and defines the network
-├── ml_models/           # model.pth, imputer.pkl, encoder.pkl, selector.pkl
+├── ml_models/           # Network weights, imputer, encoder, selector and two scalers
 ├── models/              # 3D .glb models (Git LFS)
 ├── static/              # JS, CSS, images, audio, MRI scaling CSV
 └── templates/           # HTML pages
@@ -43,7 +43,7 @@ app/
 
 ## Getting started
 
-**Prerequisites:** Python 3.10+, [Git LFS](https://git-lfs.com)
+**Prerequisites:** Python 3.10 or 3.11, [Git LFS](https://git-lfs.com)
 
 ```bash
 git clone <your-repo-url>
@@ -67,12 +67,13 @@ Open http://127.0.0.1:8000
 
 1. The dashboard loads a patient's static clinical data from `/api/patient/{id}`.
 2. The simulation page generates simulated vitals every 5 seconds and posts the combined record to `/api/predict`.
-3. The backend preprocesses the record (impute, scale, encode, select features) and the network returns a class.
+3. The backend preprocesses the record (impute, scale, select features, encode, scale again) and the network returns a class.
 4. The class selects the heart model, and a rule set selects the lung model.
 
 ## Known limitations / roadmap
 
 - [ ] Passwords are stored in plain text, so hash them and add real sessions/JWT
+- [ ] The training labels are clusters of ejection fraction (EF), and EF is also an input, so the model mostly recovers the EF group and its accuracy is not diagnostic accuracy
 - [ ] Vitals are random, so replace them with a physiological model or replayed real data
 - [ ] Add tests, Docker, and CI
 - [ ] Report model metrics (accuracy, confusion matrix) and add a model card
