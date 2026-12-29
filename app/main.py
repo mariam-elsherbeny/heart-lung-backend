@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from logic.Models import imputer, scaler, encoder, selector, model, model_path
+from logic.Models import imputer, scaler, final_scaler, encoder, selector, model, model_path
 
 # Create the FastAPI app
 app = FastAPI()
@@ -363,6 +363,7 @@ def predict(data: dict = Body(...)):
         new_cat = encoder.transform(new_patient.select_dtypes(include='object')).toarray()
         new_selected = selector.transform(new_scaled)
         new_processed = np.hstack([new_selected, new_cat])
+        new_processed = final_scaler.transform(new_processed)
         new_tensor = torch.tensor(new_processed, dtype=torch.float32)
         with torch.no_grad():
             output = model(new_tensor)

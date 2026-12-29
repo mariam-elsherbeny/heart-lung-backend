@@ -10,6 +10,7 @@ BASE_DIR =os.path.dirname(BASE_DIR)
 model_dir = os.path.join(BASE_DIR, "ml_models")
 imputer = joblib.load(os.path.join(model_dir, "imputer.pkl"))
 scaler = joblib.load(os.path.join(model_dir, "scaler.pkl"))
+final_scaler = joblib.load(os.path.join(model_dir, "final_scaler.pkl"))
 encoder = joblib.load(os.path.join(model_dir, "encoder.pkl"))
 selector = joblib.load(os.path.join(model_dir, "selector.pkl"))
 
