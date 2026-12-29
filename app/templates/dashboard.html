@@ -154,13 +154,17 @@
             </div>
           `;
 
-          // Blood Tests
+          // Blood Tests (common adult reference limits, for display only)
+          const level = (value, borderline, high) =>
+            value >= high ? "High" : value >= borderline ? "Borderline High" : "Normal";
+          const whiteCellLevel =
+            patient.white_cells < 4500 ? "Low" : patient.white_cells > 11000 ? "High" : "Normal";
           document.getElementById("blood-tests").innerHTML = `
             <div class="space-y-2">
-              <p><strong>WBC Count:</strong> ${patient.white_cells} cells/µL (Normal)</p>
-              <p><strong>Cholesterol:</strong> ${patient.cholesterol} mg/dL (Borderline High)</p>
-              <p><strong>Glucose (Fasting):</strong> ${patient.glucose} mg/dL (Normal)</p>
-              <p><strong>Urea:</strong> ${patient.urea} mmol/L </p>
+              <p><strong>WBC Count:</strong> ${patient.white_cells} cells/µL (${whiteCellLevel})</p>
+              <p><strong>Cholesterol:</strong> ${patient.cholesterol} mg/dL (${level(patient.cholesterol, 200, 240)})</p>
+              <p><strong>Glucose (Fasting):</strong> ${patient.glucose} mg/dL (${level(patient.glucose, 100, 126)})</p>
+              <p><strong>Urea:</strong> ${patient.urea} mg/dL</p>
             </div>
           `;
 
