@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heart &amp; Lung Digital Twin: live demo</title>
+  <meta name="description" content="Browser demo of a heart and lung digital twin. A neural network picks the heart state and rules pick the lung state.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Heart &amp; Lung Digital Twin</h1>
+    <a href="https://github.com/mariam-elsherbeny/heart-lung-backend">Source code</a>
+  </header>
+  <main>
+    <section id="viewer" aria-label="3D heart and lungs. Drag to rotate, scroll to zoom.">
+      <p id="status" role="status">Loading…</p>
+      <div id="view-buttons" role="group" aria-label="Organs shown">
+        <button type="button" data-view="both" aria-pressed="true">Both</button>
+        <button type="button" data-view="heart" aria-pressed="false">Heart</button>
+        <button type="button" data-view="lungs" aria-pressed="false">Lungs</button>
+      </div>
+    </section>
+    <aside>
+      <div id="patients" role="group" aria-label="Demo patient"></div>
+      <dl id="states">
+        <div><dt>Heart (model)</dt><dd id="heart-state">…</dd></div>
+        <div><dt>Lungs (rules)</dt><dd id="lung-state">…</dd></div>
+      </dl>
+      <label id="edema"><input type="checkbox"> Add edema (fluid build-up)</label>
+      <h2>Simulated vitals</h2>
+      <dl id="vitals"></dl>
+      <h2>Patient record</h2>
+      <dl id="record"></dl>
+      <p class="note">Research prototype, not a medical device. Both patients are fictional and the vitals are random. The network runs in your browser and updates every 5 seconds.</p>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Heart & Lung Digital Twin
 
+**[Try the live demo](https://mariam-elsherbeny.github.io/heart-lung-backend/)**: runs in the browser with two fictional patients.
+
 A web-based digital twin of heart and lung dynamics. A doctor logs in, opens a patient, and watches a live 3D heart and lung model that updates according to an ML model's prediction of the patient's cardiac condition.
 
 > Graduation project at Egypt-Japan University of Science and Technology (E-JUST), AI & Data Science, 2025.
