@@ -379,7 +379,7 @@ let patientStatic = null;
         SSS: patientStatic.sss,
         AKI: patientStatic.aki,
         AF: patientStatic.af,
-        TV: patientStatic.tv,
+        VT: patientStatic.vt, // ventricular tachycardia, not tidal volume (TV)
         CARDIOGENIC_SHOCK: patientStatic.cardiogenic_shock,
         PULMONARY_EMBOLISM: patientStatic.pulmonary_embolism,
         CHEST_INFECTION : patientStatic.chest_infection,
@@ -429,9 +429,10 @@ let patientStatic = null;
     const result = await response.json();
 
     const condition_to_model = {
-        1: ["Normal", "Normalmotion.glb"],
-        2: ["Abnormal", "Abnormal.glb"],
-        0: ["Heart Failure", "HeartFailure.glb"],
+        // Classes are ejection-fraction (EF) clusters in the training data
+        0: ["Normal", "Normalmotion.glb"],            // EF 58-65%
+        1: ["Heart Failure", "HeartFailure.glb"],     // EF 10-41%
+        2: ["Abnormal", "Abnormal.glb"],              // EF 41-58%
         };
 
     console.log("Predicted class for the new patient =", result.predicted);
@@ -490,13 +491,17 @@ function determineLungModel(predictedHeartCondition, patientStatic, simulated) {
         return val === "Y" || val === "Abnormal" || val === 1;
     }
 
+    // Urea limits in mg/dL. The earlier 7-20 was the range for BUN; urea = BUN x 2.14.
+    // Demo rule only, not a clinical threshold.
+    const UREA_MIN = 15, UREA_MAX = 43;
+
     // Extract relevant values
     const heartFailure = patientStatic.heart_failure === 1 || patientStatic.heart_failure === "Y";
     const cad = patientStatic.acs === 1 || patientStatic.acs === "Y" || patientStatic.stemi === 1 || patientStatic.stemi === "Y";
     const bnp = patientStatic.bnp;
     const ef = patientStatic.EF;
     const raisedEnzymes = patientStatic.raised_cardiac_enzymes === 1 || patientStatic.raised_cardiac_enzymes === "Y";
-    const chestInfection = patientStatic.chest_infection === 1 || patientStatic.chest_infection === "Y";
+    const chestInfection = patientStatic.chest_infection === 1 || patientStatic.chest_infection === "1" || patientStatic.chest_infection === "Y";
     const pulmonaryEmbolism = patientStatic.pulmonary_embolism === 1 || patientStatic.pulmonary_embolism === "Y";
     const functionClass = patientStatic.function_class || simulated.functionClass;
     const edema = patientStatic.edema;
@@ -508,12 +513,12 @@ function determineLungModel(predictedHeartCondition, patientStatic, simulated) {
     // 1. Normal Heart → Normal Lung
     if (!heartFailure && !cad && !chestInfection && !pulmonaryEmbolism &&
         isNormal(bnp, 0, 100) && isNormal(ef, 50, 60) && !raisedEnzymes &&
-        isNormalString(functionClass) && !edema && isNormal(creatinine, 0.6, 1.3) && isNormal(urea, 7, 20)) {
+        isNormalString(functionClass) && !edema && isNormal(creatinine, 0.6, 1.3) && isNormal(urea, UREA_MIN, UREA_MAX)) {
         return "normal-lung.glb";
     }
     // 2. Normal Heart → Pneumonia Lung
     if (!heartFailure && !cad && (chestInfection || pulmonaryEmbolism ||
-        isAbnormalString(functionClass) || edema || aki || creatinine > 1.3 || urea > 20)) {
+        isAbnormalString(functionClass) || edema || aki || creatinine > 1.3 || urea > UREA_MAX)) {
         return "pneumonia.glb";
     }
     // 3. CAD Heart → Normal Lung
@@ -521,16 +526,16 @@ function determineLungModel(predictedHeartCondition, patientStatic, simulated) {
         return "normal-lung.glb";
     }
     // 4. CAD Heart → Pneumonia Lung
-    if (cad && (chestInfection || pulmonaryEmbolism || edema || isAbnormalString(functionClass) || urea > 20 || creatinine > 1.3)) {
+    if (cad && (chestInfection || pulmonaryEmbolism || edema || isAbnormalString(functionClass) || urea > UREA_MAX || creatinine > 1.3)) {
         return "pneumonia.glb";
     }
     // 5. Heart Failure → Normal Lung
     if (heartFailure && bnp > 100 && ef < 50 && raisedEnzymes && !chestInfection && !pulmonaryEmbolism &&
-        isNormalString(functionClass) && !edema && isNormal(creatinine, 0.6, 1.3) && isNormal(urea, 7, 20)) {
+        isNormalString(functionClass) && !edema && isNormal(creatinine, 0.6, 1.3) && isNormal(urea, UREA_MIN, UREA_MAX)) {
         return "normal-lung.glb";
     }
     // 6. Heart Failure → Pneumonia Lung
-    if (heartFailure && (chestInfection || pulmonaryEmbolism || isAbnormalString(functionClass) || edema || creatinine > 1.3 || urea > 20 || aki)) {
+    if (heartFailure && (chestInfection || pulmonaryEmbolism || isAbnormalString(functionClass) || edema || creatinine > 1.3 || urea > UREA_MAX || aki)) {
         return "pneumonia.glb";
     }
     // Default
