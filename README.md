@@ -218,15 +218,3 @@ python -m http.server 8000 --directory docs
 | `POST` | `/api/predict` | Returns the heart class: 0 Normal, 1 Heart Failure, 2 Abnormal |
 
 FastAPI also creates interactive documentation at http://127.0.0.1:8000/docs.
-
-## Limitations and roadmap
-
-- [ ] Hash the passwords and add real sessions. Passwords are stored as plain text and the API does not check who is asking
-- [ ] Train on labels that do not come from EF, then report a confusion matrix
-- [ ] Replace the random vitals with a physiological model or recorded data
-- [ ] Have the lung rules reviewed by a clinician
-- [ ] Add automated tests, Docker and CI
-
-## Team
-
-Built by the five-member BeatBreath team at E-JUST.
